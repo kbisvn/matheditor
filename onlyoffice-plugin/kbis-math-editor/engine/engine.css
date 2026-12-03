@@ -1,0 +1,19 @@
+/* STIX fonts shipped with the original Math-Editor (SIL OFL / STIX Font License) — bundled for offline use */
+@font-face { font-family: "KME STIXGeneral"; src: url("../resources/fonts/STIXGeneral-Regular.otf"); font-weight: normal; font-style: normal; }
+@font-face { font-family: "KME STIXGeneral"; src: url("../resources/fonts/STIXGeneral-Italic.otf"); font-weight: normal; font-style: italic; }
+@font-face { font-family: "KME STIXGeneral"; src: url("../resources/fonts/STIXGeneral-Bold.otf"); font-weight: bold; font-style: normal; }
+@font-face { font-family: "KME STIXGeneral"; src: url("../resources/fonts/STIXGeneral-BoldItalic.otf"); font-weight: bold; font-style: italic; }
+@font-face { font-family: "KME STIXSizeOneSym"; src: url("../resources/fonts/STIXSizeOneSym-Regular.otf"); }
+@font-face { font-family: "KME STIXSizeOneSym"; src: url("../resources/fonts/STIXSizeOneSym-Bold.otf"); font-weight: bold; }
+@font-face { font-family: "KME STIXSizeTwoSym"; src: url("../resources/fonts/STIXSizeTwoSym-Regular.otf"); }
+@font-face { font-family: "KME STIXSizeThreeSym"; src: url("../resources/fonts/STIXSizeThreeSym-Regular.otf"); }
+@font-face { font-family: "KME STIXSizeFourSym"; src: url("../resources/fonts/STIXSizeFourSym-Regular.otf"); }
+@font-face { font-family: "KME STIXSizeFiveSym"; src: url("../resources/fonts/STIXSizeFiveSym-Regular.otf"); }
+@font-face { font-family: "KME STIXIntegralsUp"; src: url("../resources/fonts/STIXIntegralsUp-Regular.otf"); }
+@font-face { font-family: "KME STIXIntegralsUpD"; src: url("../resources/fonts/STIXIntegralsUpD-Regular.otf"); }
+@font-face { font-family: "KME STIXIntegralsUpSm"; src: url("../resources/fonts/STIXIntegralsUpSm-Regular.otf"); }
+@font-face { font-family: "KME STIXIntegralsD"; src: url("../resources/fonts/STIXIntegralsD-Regular.otf"); }
+@font-face { font-family: "KME STIXIntegralsSm"; src: url("../resources/fonts/STIXIntegralsSm-Regular.otf"); }
+@font-face { font-family: "KME STIXNonUnicode"; src: url("../resources/fonts/STIXNonUnicode-Regular.otf"); }
+@font-face { font-family: "KME STIXNonUnicode"; src: url("../resources/fonts/STIXNonUnicode-Italic.otf"); font-style: italic; }
+@font-face { font-family: "KME STIXVariants"; src: url("../resources/fonts/STIXVariants-Regular.otf"); }

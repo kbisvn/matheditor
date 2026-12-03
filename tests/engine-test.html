@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../onlyoffice-plugin/kbis-math-editor/engine/engine.css">
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/metrics.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/base.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/text.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/row.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/rowcontainer.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/signs.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/structures.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/engine/root.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/unicode2latex.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/latex-export.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/mathml-export.js"></script>
+</head><body style="margin:0;background:#fff"><canvas id="c"></canvas>
+<script>
+window.render = function(root){
+  var c=document.getElementById('c'), dpr=1;
+  root.layout();
+  c.width=Math.ceil(root.width)+20; c.height=Math.ceil(root.height)+20;
+  var dc=c.getContext('2d'); dc.fillStyle='#fff'; dc.fillRect(0,0,c.width,c.height);
+  root.draw(dc); root.drawCaret(dc);
+  return [c.width,c.height];
+};
+window.ready = KME.Metrics.loadFonts();
+</script></body></html>
