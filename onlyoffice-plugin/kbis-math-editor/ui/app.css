@@ -80,4 +80,16 @@ body.theme-dark .kme-banner { background: #4a4425; border-color: #776a2c; }
 .kme-mt-list { max-height: 50vh; overflow: auto; border: 1px solid var(--kme-border); margin: 6px 0; background: var(--kme-editor); }
 .kme-mt-item { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-bottom: 1px solid #eee; cursor: pointer; }
 .kme-mt-item:hover { background: var(--kme-btn-hover); }
-.kme-mt-item img { max-height: 40px; }
+/* MathType dialog */
+.kme-mt-dialog { width: min(760px, 92vw); max-height: 88vh; display: flex; flex-direction: column; }
+.kme-mt-dialog.drag { outline: 2px dashed #2b6cb0; }
+.kme-mt-intro { color: var(--kme-muted); margin: 4px 0 8px; line-height: 1.4; }
+.kme-mt-drop { display: flex; align-items: center; gap: 6px; padding: 8px; border: 1px dashed var(--kme-border); }
+.kme-mt-status { margin: 6px 0 0; min-height: 16px; }
+.kme-mt-status.error { color: #c01c28; }
+.kme-mt-list { flex: 1 1 auto; }
+.kme-mt-no { width: 34px; color: var(--kme-muted); }
+.kme-mt-prev { flex: 1; overflow-x: auto; overflow-y: hidden; background: #fff; padding: 2px; max-height: 160px; }
+.kme-mt-prev img { display: block; }
+.kme-mt-err { color: #c01c28; }
+.kme-mt-warn { color: #b8860b; cursor: help; }

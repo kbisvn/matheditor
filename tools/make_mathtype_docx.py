@@ -12,7 +12,7 @@ paras, rels = [], []
 for i, b in enumerate(bins, 1):
     paras.append('<w:p><w:r><w:t xml:space="preserve">[%s] </w:t></w:r><w:r><w:object w:dxaOrig="1200" w:dyaOrig="480">'
                  '<v:shape id="_x0000_i%d" type="#_x0000_t75" style="width:60pt;height:24pt" o:ole=""><v:imagedata r:id="rImg%d" o:title=""/></v:shape>'
-                 '<o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i%d" DrawAspect="Content" ObjectID="_17000%05d" r:id="rOle%d"/></w:object></w:r></w:p>'
+                 '<o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i%d" DrawAspect="Content" ObjectID="_17000%05d" r:id="rOle%d"/></w:object></w:r><w:r><w:t xml:space="preserve"> (sau)</w:t></w:r></w:p>'
                  % (os.path.basename(b), 1024 + i, i, 1024 + i, i, i))
     rels.append('<Relationship Id="rOle%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject" Target="embeddings/oleObject%d.bin"/>' % (i, i))
     rels.append('<Relationship Id="rImg%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image%d.png"/>' % (i, i))
