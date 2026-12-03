@@ -571,7 +571,7 @@
     var lines = [[]];
     items.forEach(function (it) {
       if (it.k === 'nl') lines.push([]);
-      else if (it.k === 'rows' && items.length === 1) { lines = it.rows.slice(); }
+      else if (it.k === 'rows' && items.length === 1) { lines = it.rows.slice(); if (it.align) rc.hAlignment = it.align; }
       else lines[lines.length - 1].push(it);
     });
     rc.childEquations = [];
@@ -604,7 +604,7 @@
         row.activeChild = text;
         row.insertStructure(m, true);
         it.rows.forEach(function (r, i) { buildRowContainer(owner, m.childEquations[i], r); });
-        m.childEquations.forEach(function (c) { c.hAlignment = 'Left'; });
+        m.childEquations.forEach(function (c) { c.hAlignment = it.align || 'Left'; });
         text = row.childEquations[row.childEquations.length - 1];
         return;
       }
@@ -664,6 +664,24 @@
     buildRowContainer(root, c, items);
     return c;
   }
+  /** build an item list (from the LaTeX parser or another importer, e.g. MTEF) into a new RowContainer */
+  function buildItems(root, items) {
+    var c = new KME.RowContainer(root, null, 0.3);
+    c.applySymbolGap = true;
+    c.fontSize = root.baseFontSize;
+    buildRowContainer(root, c, items);
+    return c;
+  }
+  function loadItems(root, items) {
+    root.pushUndo();
+    var c = buildItems(root, items);
+    root.container = c;
+    root.anchor = null;
+    root.layout();
+    c.moveToEnd();
+    root.layout();
+    root.onChange();
+  }
   function load(root, latex) {
     root.pushUndo();
     var c = parseInto(root, latex);
@@ -675,5 +693,5 @@
     root.onChange();
   }
 
-  KME.LatexImport = { tokenize: tokenize, parseInto: parseInto, load: load, options: { italicGreek: false } };
+  KME.LatexImport = { tokenize: tokenize, parseInto: parseInto, load: load, buildItems: buildItems, loadItems: loadItems, options: { italicGreek: false } };
 })(window.KME = window.KME || {});

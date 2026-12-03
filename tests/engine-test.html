@@ -12,6 +12,11 @@
 <script src="../onlyoffice-plugin/kbis-math-editor/convert/latex-export.js"></script>
 <script src="../onlyoffice-plugin/kbis-math-editor/convert/mathml-export.js"></script>
 <script src="../onlyoffice-plugin/kbis-math-editor/convert/latex-import.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/cfb.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/mtef.js"></script>
+<script src="../onlyoffice-plugin/kbis-math-editor/convert/docx-mathtype.js"></script>
+<script src="mtef_fixtures.js"></script>
+<script src="docx_fixture.js"></script>
 </head><body style="margin:0;background:#fff"><canvas id="c"></canvas>
 <script>
 window.render = function(root){
@@ -21,6 +26,14 @@ window.render = function(root){
   var dc=c.getContext('2d'); dc.fillStyle='#fff'; dc.fillRect(0,0,c.width,c.height);
   root.draw(dc); root.drawCaret(dc);
   return [c.width,c.height];
+};
+window.renderMany = function(list){
+  var c=document.getElementById('c'); var W=0,H=0;
+  list.forEach(function(p){ p[1].layout(); W=Math.max(W,p[1].width+130); H+=p[1].height+10; });
+  c.width=Math.ceil(W)+20; c.height=Math.ceil(H)+20;
+  var dc=c.getContext('2d'); dc.fillStyle='#fff'; dc.fillRect(0,0,c.width,c.height);
+  var y=5;
+  list.forEach(function(p){ dc.save(); dc.fillStyle='#c00'; dc.font='12px sans-serif'; dc.fillText(p[0],4,y+p[1].height/2); dc.translate(120,y); p[1].draw(dc,{noSelection:true}); dc.restore(); dc.strokeStyle='#ddd'; dc.beginPath(); dc.moveTo(0,y+p[1].height+5); dc.lineTo(c.width,y+p[1].height+5); dc.stroke(); y+=p[1].height+10; });
 };
 window.ready = KME.Metrics.loadFonts();
 </script></body></html>
