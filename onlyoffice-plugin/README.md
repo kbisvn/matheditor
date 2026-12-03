@@ -17,7 +17,20 @@ KBIS Math Editor là trình soạn công thức có giao diện kiểu MathType,
 | 8.2 – 9.0 | Chèn qua LaTeX, đọc MathType |
 | < 8.2 | Không hỗ trợ (chưa có `AddMathEquation`) |
 
-## Cài đặt trên Linux Mint
+## Cài đặt nhanh bằng một tệp (khuyến nghị)
+
+Tệp `kbis-math-editor-<phiên bản>-setup.sh` chứa sẵn plugin. Nó tự tìm ONLYOFFICE đã cài trên máy (bản .deb, Flatpak hoặc Snap), kiểm tra phiên bản (cần 8.2 trở lên), đóng ONLYOFFICE nếu đang mở, rồi cài plugin.
+
+```bash
+bash kbis-math-editor-<phiên bản>-setup.sh                # cài cho tài khoản đang dùng
+sudo bash kbis-math-editor-<phiên bản>-setup.sh --system  # cài cho mọi tài khoản (phòng máy)
+bash kbis-math-editor-<phiên bản>-setup.sh --check        # kiểm tra trạng thái
+bash kbis-math-editor-<phiên bản>-setup.sh --remove       # gỡ (thêm sudo và --system để gỡ bản toàn máy)
+```
+
+Với `--system`, plugin được cài vào thư mục chương trình ONLYOFFICE. Script cũng đặt một móc apt (`/etc/apt/apt.conf.d/99kbis-math-editor`) để plugin tự được cài lại sau mỗi lần cập nhật ONLYOFFICE. Tuỳ chọn `--yes` bỏ qua câu hỏi; `--no-restart` không đóng hay mở lại ONLYOFFICE.
+
+## Cài đặt trên Linux Mint (thủ công)
 
 1. Đóng ONLYOFFICE.
 2. Giải nén gói `KBIS-Math-Editor-<phiên bản>-linux.tar.gz`, mở Terminal trong thư mục vừa giải nén, rồi chạy:

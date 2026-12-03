@@ -13,4 +13,10 @@ STAGE="$OUT/KBIS-Math-Editor-$VER"
 mkdir -p "$STAGE"
 cp -r "$SRC/kbis-math-editor" "$SRC/install.sh" "$SRC/README.md" "$STAGE/"
 (cd "$OUT" && tar -czf "KBIS-Math-Editor-$VER-linux.tar.gz" "KBIS-Math-Editor-$VER" && rm -rf "KBIS-Math-Editor-$VER")
+# 3) single-file installer with the plugin embedded
+SETUP="$OUT/kbis-math-editor-$VER-setup.sh"
+sed "s/@VERSION@/$VER/g" "$ROOT/tools/setup-template.sh" > "$SETUP"
+tar -C "$SRC" -czf - kbis-math-editor | base64 -w 76 >> "$SETUP"
+chmod 755 "$SETUP"
+bash -n "$SETUP"
 ls -la "$OUT"
