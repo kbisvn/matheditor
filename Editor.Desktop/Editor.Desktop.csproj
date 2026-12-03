@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Title>Math Editor</Title>
+    <Description>An equation editor for creating mathematical and scientific documents.</Description>
+    <Company>Jack251970</Company>
+    <Product>Math Editor</Product>
+    <Copyright>Copyright @ 2025 Jack251970</Copyright>
+    <Authors>Jack251970</Authors>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <TrimmerRootDescriptor Include="Roots.xml" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.0" />
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Editor\Editor.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <AvaloniaResource Remove="icon.ico" />
+    <AvaloniaResource Remove="icon.png" />
+    <AvaloniaResource Remove="icon.icns" />
+  </ItemGroup>
+  
+</Project>

@@ -1,0 +1,157 @@
+﻿using System;
+using System.Text;
+using System.Xml.Linq;
+using Avalonia;
+using Avalonia.Input;
+
+namespace Editor
+{
+    public sealed class CompositeBottomTop : CompositeBase
+    {
+        private readonly RowContainer topRow;
+        private readonly RowContainer bottomRow;
+
+        public CompositeBottomTop(IMainWindow owner, EquationContainer parent, bool isCompositeBig)
+            : base(owner, parent, isCompositeBig)
+        {
+            SubLevel++;
+            bottomRow = new RowContainer(owner, this);
+            topRow = new RowContainer(owner, this)
+            {
+                FontFactor = bottomRow.FontFactor = SubFontFactor,
+                ApplySymbolGap = bottomRow.ApplySymbolGap = false
+            };
+            childEquations.AddRange([mainRowContainer, bottomRow, topRow]);
+        }
+
+        public override XElement Serialize()
+        {
+            var thisElement = new XElement(GetType().Name);
+            thisElement.Add(mainRowContainer.Serialize());
+            thisElement.Add(bottomRow.Serialize());
+            thisElement.Add(topRow.Serialize());
+            return thisElement;
+        }
+
+        public override void DeSerialize(XElement xElement)
+        {
+            XElement[] elementArray = [.. xElement.Elements()];
+            mainRowContainer.DeSerialize(elementArray[0]);
+            bottomRow.DeSerialize(elementArray[1]);
+            topRow.DeSerialize(elementArray[2]);
+            CalculateSize();
+        }
+
+        public override StringBuilder? ToLatex()
+        {
+            return LatexConverter.ToComposite(IsCompositeBig, Position.BottomAndTop, mainRowContainer.ToLatex(),
+                topRow.ToLatex(), bottomRow.ToLatex());
+        }
+
+        public override double Left
+        {
+            get => base.Left;
+            set
+            {
+                base.Left = value;
+                bottomRow.MidX = MidX;
+                mainRowContainer.MidX = MidX;
+                topRow.MidX = MidX;
+            }
+        }
+
+        protected override void CalculateWidth()
+        {
+            Width = Math.Max(Math.Max(mainRowContainer.Width, bottomRow.Width), topRow.Width);
+        }
+
+        protected override void CalculateHeight()
+        {
+            Height = mainRowContainer.Height + bottomRow.Height + topRow.Height + bottomGap;
+        }
+
+        public override double RefY => topRow.Height + mainRowContainer.RefY;
+
+        public override double Top
+        {
+            get => base.Top;
+            set
+            {
+                base.Top = value;
+                topRow.Top = value;
+                mainRowContainer.Top = topRow.Bottom;
+                bottomRow.Top = mainRowContainer.Bottom + bottomGap;
+            }
+        }
+
+        public override bool ConsumeMouseClick(Point mousePoint)
+        {
+            var returnValue = false;
+            if (mainRowContainer.Bounds.Contains(mousePoint))
+            {
+                ActiveChild = mainRowContainer;
+                returnValue = true;
+            }
+            else if (bottomRow.Bounds.Contains(mousePoint))
+            {
+                ActiveChild = bottomRow;
+                returnValue = true;
+            }
+            else if (topRow.Bounds.Contains(mousePoint))
+            {
+                ActiveChild = topRow;
+                returnValue = true;
+            }
+            ActiveChild.ConsumeMouseClick(mousePoint);
+            return returnValue;
+        }
+
+        public override bool ConsumeKey(Key key)
+        {
+            if (ActiveChild.ConsumeKey(key))
+            {
+                CalculateSize();
+                return true;
+            }
+            if (key == Key.Down)
+            {
+                if (ActiveChild == mainRowContainer)
+                {
+                    var point = ActiveChild.GetVerticalCaretLocation();
+                    ActiveChild = bottomRow;
+                    point = point.WithY(ActiveChild.Top + 1);
+                    ActiveChild.SetCursorOnKeyUpDown(key, point);
+                    return true;
+                }
+                else if (ActiveChild == topRow)
+                {
+                    var point = ActiveChild.GetVerticalCaretLocation();
+                    ActiveChild = mainRowContainer;
+                    point = point.WithY(ActiveChild.Top + 1);
+                    ActiveChild.SetCursorOnKeyUpDown(key, point);
+                    return true;
+                }
+            }
+            else if (key == Key.Up)
+            {
+                if (ActiveChild == bottomRow)
+                {
+                    var point = ActiveChild.GetVerticalCaretLocation();
+                    ActiveChild = mainRowContainer;
+                    point = point.WithY(ActiveChild.Bottom - 1);
+                    ActiveChild.SetCursorOnKeyUpDown(key, point);
+                    return true;
+                }
+                else if (ActiveChild == mainRowContainer)
+                {
+                    var point = ActiveChild.GetVerticalCaretLocation();
+                    ActiveChild = topRow;
+                    point = point.WithY(ActiveChild.Bottom - 1);
+                    ActiveChild.SetCursorOnKeyUpDown(key, point);
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+}
