@@ -95,7 +95,9 @@
     return out;
   }
   // character decorations (Text/CharacterDecorationInfo) -> accents / scripts / enclosures
-  var ACCENT_MAP = { '˙': '̇', '¨': '̈', 'ˆ': '̂', '˜': '̃', '¯': '̅', '˘': '̆', 'ˇ': '̌', '´': '́', '`': '̀', '→': '⃗', '←': '⃖', '↔': '⃡', '˚': '̊' };
+  var ACCENT_MAP = { '˙': '̇', '¨': '̈', 'ˆ': '̂', '^': '̂', '˜': '̃', '~': '̃', '¯': '̅', '‾': '̅', '˘': '̆', 'ˇ': '̌', '´': '́', '`': '̀', '→': '⃗', '←': '⃖', '↔': '⃡', '˚': '̊', '⇀': '⃑', '↼': '⃐' };
+  // spacing accents -> combining marks (ONLYOFFICE turns <mover accent> + combining mark into m:acc)
+  function toCombining(u) { if (/^[̀-ͯ⃐-⃿]$/.test(u)) return u; return ACCENT_MAP[u] || null; }
   function withDeco(t, a, b, base) {
     if (b - a !== 1) return base;
     var decos = t.decorations.filter(function (d) { return d.index === a; });
@@ -200,7 +202,7 @@
     switch (T) {
       case 'DivRegular':
         if (c.isSmall) return el('mstyle', { displaystyle: 'false', scriptlevel: '0' }, el('mfrac', null, rcML(c.topEquation, opt) + rcML(c.bottomEquation, opt)));
-        return el('mfrac', null, rcML(c.topEquation, opt) + rcML(c.bottomEquation, opt));
+        return el('mfrac', c.barCount === 0 ? { linethickness: '0' } : null, rcML(c.topEquation, opt) + rcML(c.bottomEquation, opt));
       case 'DivSlanted': return el('mfrac', { bevelled: 'true' }, rcML(c.topEquation, opt) + rcML(c.bottomEquation, opt));
       case 'DivHorizontal': return '<mrow>' + rcML(c.topEquation, opt) + '<mo>/</mo>' + rcML(c.bottomEquation, opt) + '</mrow>';
       case 'DivMath': {

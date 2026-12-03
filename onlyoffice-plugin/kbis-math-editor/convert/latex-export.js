@@ -205,6 +205,7 @@
       switch (type) {
         case 'DivRegular': case 'DivDoubleBar': case 'DivTripleBar': return '\\frac' + wrap(a) + wrap(b);
         case 'DivRegularSmall': return '\\tfrac' + wrap(a) + wrap(b);
+        case 'DivNoBar': return '{' + nz(a) + ' \\atop ' + nz(b) + '}';
         case 'DivSlanted': case 'DivSlantedSmall': return '{}^{' + nz(a) + '}/_{' + nz(b) + '}';
         case 'DivHoriz': case 'DivHorizSmall': return wrap(a) + '/' + wrap(b);
         case 'DivMath': return '\\left)\\overline{' + nz(a) + '}\\right.';

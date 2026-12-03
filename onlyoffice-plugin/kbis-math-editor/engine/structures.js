@@ -93,7 +93,7 @@
   class DivRegular extends Structure {
     constructor(owner, parent, barCount, isSmall) {
       super(owner, parent);
-      this.barCount = barCount || 1; this.isSmall = !!isSmall;
+      this.barCount = barCount == null ? 1 : barCount; this.isSmall = !!isSmall;
       if (this.isSmall) this.subLevel++;
       this.topEquation = RC(owner, this); this.bottomEquation = RC(owner, this);
       if (this.isSmall) {
@@ -105,13 +105,13 @@
       this._slots = [this.topEquation, this.bottomEquation];
     }
     params() { return [this.barCount, this.isSmall]; }
-    get divType() { return this.isSmall ? 'DivRegularSmall' : this.barCount === 2 ? 'DivDoubleBar' : this.barCount === 3 ? 'DivTripleBar' : 'DivRegular'; }
+    get divType() { return this.isSmall ? 'DivRegularSmall' : this.barCount === 0 ? 'DivNoBar' : this.barCount === 2 ? 'DivDoubleBar' : this.barCount === 3 ? 'DivTripleBar' : 'DivRegular'; }
     get extraWidth() { return this.fontSize * 0.2; }
     get extraHeight() { return this.fontSize * 0.2; }
     drawEquation(dc, fb) {
       super.drawEquation(dc, fb);
       var l = this.left + this.extraWidth * 0.5, r = this.right - this.extraWidth * 0.5, m = this.midY, eh = this.extraHeight, lt = this.lineThickness, self = this;
-      var ys = this.barCount === 1 ? [m] : this.barCount === 2 ? [m - eh / 2, m + eh / 2] : [m - eh, m, m + eh];
+      var ys = this.barCount === 0 ? [] : this.barCount === 1 ? [m] : this.barCount === 2 ? [m - eh / 2, m + eh / 2] : [m - eh, m, m + eh];
       ys.forEach(function (y) { self.drawLine(dc, l, y, r, y, lt, fb); });
     }
     get left() { return super.left; }
@@ -119,7 +119,7 @@
     get top() { return super.top; }
     set top(v) { super.top = v; this.topEquation.top = v; this.bottomEquation.bottom = this.bottom; }
     calculateWidth() { this.width = Math.max(this.topEquation.width, this.bottomEquation.width) + this.extraWidth; }
-    calculateHeight() { this.height = this.topEquation.height + this.bottomEquation.height + this.extraHeight * 1.6 + (this.barCount - 1) * this.extraHeight; }
+    calculateHeight() { this.height = this.topEquation.height + this.bottomEquation.height + this.extraHeight * 1.6 + Math.max(0, this.barCount - 1) * this.extraHeight; }
     get refY() { return this.topEquation.height + this.extraHeight * ((this.barCount + 1.0) / 2); }
   }
   reg('DivRegular', DivRegular);
@@ -1033,6 +1033,7 @@
   // ================================================================ factory (EquationRow.ExecuteCommand)
   var DIV = {
     DivRegular: function (o, p) { return new DivRegular(o, p, 1, false); },
+    DivNoBar: function (o, p) { return new DivRegular(o, p, 0, false); },
     DivRegularSmall: function (o, p) { return new DivRegular(o, p, 1, true); },
     DivDoubleBar: function (o, p) { return new DivRegular(o, p, 2, false); },
     DivTripleBar: function (o, p) { return new DivRegular(o, p, 3, false); },
