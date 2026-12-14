@@ -1,3 +1,19 @@
+# KBIS Math Editor
+
+Trình soạn công thức kiểu MathType cho **ONLYOFFICE Desktop Editors trên Linux**, phát triển từ [Jack251970/Math-Editor](https://github.com/Jack251970/Math-Editor) (MIT).
+
+- Chèn và sửa công thức tại con trỏ, lưu dưới dạng **OMML** trong .docx (sửa được trong Microsoft Word).
+- Hỗ trợ LaTeX; đọc, sửa và chuyển công thức **MathType** trong tệp Word sang OMML.
+- Chạy offline, không phụ thuộc dịch vụ trả phí.
+
+Mã plugin, hướng dẫn cài và sử dụng: [`onlyoffice-plugin/`](onlyoffice-plugin/README.md). Tạo bộ cài: `tools/build_plugin.sh` (kết quả trong `dist/`).
+
+Các nhánh: `main` là KBIS Math Editor, `dev` giữ nguyên mã nguồn gốc của Math-Editor.
+
+---
+
+*Phần dưới đây là README của dự án gốc.*
+
 # Math Editor
 
 <p>
