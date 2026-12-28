@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: Math Editor v${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
@@ -114,7 +114,7 @@ jobs:
             --icon Editor.Desktop/icon.icns
 
       - name: Upload installers to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           files: |
